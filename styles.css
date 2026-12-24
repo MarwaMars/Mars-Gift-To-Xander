@@ -1,14 +1,15 @@
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
     background-image: url("Window.jpeg");
-    background-size: 55%;            /* smaller frame — try 45% or 65% to taste */
+    background-size: min(92vw, 760px) auto;
     background-repeat: no-repeat;
     background-position: center;
     background-color: #fdf6e9;
+    overflow: hidden;
 }
 
 #heart-container {
@@ -29,7 +30,7 @@ body {
 }
 
 #heart {
-    width: 200px;
+    width: clamp(140px, 42vw, 220px);
     animation: pulse 1.5s infinite;
     cursor: pointer;
 }
@@ -40,6 +41,8 @@ body {
     inset: 0;
     justify-content: center;
     align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
     z-index: 10;
 }
 
@@ -48,25 +51,31 @@ body {
 }
 
 .letter-window {
-    width: auto;
-    max-width: 85vw;
-    padding: 12px 20px;
+    width: min(72vw, 420px);
+    max-height: 62dvh;
+    padding: 12px 16px;
     background-color: transparent;
     box-sizing: border-box;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .letter-window #letter-img {
     display: block;
-    width: min(220px, 60vw);
+    width: min(170px, 38vw);
+    max-height: 24dvh;
     height: auto;
     margin: 0 auto 10px auto;
     border-radius: 12px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .letter-window #letter-title {
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-size: clamp(1.8rem, 7vw, 4rem);
+    line-height: 1.1;
     margin: 0 0 8px 0;
 }
 
